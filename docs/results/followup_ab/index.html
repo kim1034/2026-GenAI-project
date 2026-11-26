@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Qwen/GSM8K 환경에 무잡음 표집(A)과 선행 연구의 원형 Uniform(B)을 추가한 사후 보완 실험 결과. GUE 대 Uniform의 AUROC 차이와 신뢰구간, 한계와 근거 자료.">
+<title>A·B 보완 실험 결과 · GUE와 기존 방법 비교</title>
+<style>
+:root{--bg:#f6f4ee;--paper:#fffefa;--ink:#182c42;--muted:#526376;--teal:#096c65;--teal-soft:#e6f2ec;--orange:#9c4a10;--orange-soft:#fff0dc;--line:#d9dfd9;--navy:#163447;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}a{color:var(--teal);text-underline-offset:.22em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #bb5b16;outline-offset:5px}button{font:inherit}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2rem,4.7vw,3.65rem);line-height:1.25;letter-spacing:-.055em;margin-bottom:26px;max-width:850px}h2{font-size:clamp(1.5rem,2.5vw,2rem);line-height:1.4;letter-spacing:-.035em;margin-bottom:15px}h3{font-size:1.13rem;line-height:1.5;margin-bottom:12px}p{margin-bottom:16px}strong{font-weight:750}.wrap{max-width:1170px;margin:auto;padding:0 38px}.skip{position:absolute;top:-80px;left:20px;z-index:5;padding:10px 16px;background:white}.skip:focus{top:10px}.site-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}.brand{font-size:.91rem;letter-spacing:.04em;font-weight:750;text-decoration:none;color:var(--ink)}.brand span{color:var(--teal)}.head-meta{font-size:.82rem;color:var(--muted)}.hero{padding:60px 0 40px}.eyebrow{text-transform:uppercase;font-size:.75rem;letter-spacing:.14em;font-weight:750;color:var(--teal);margin-bottom:14px}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:30px;padding:4px 12px;font-size:.78rem;font-weight:700;background:var(--teal-soft);color:var(--teal)}.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.pill.pending{color:var(--orange);background:var(--orange-soft)}.lead{font-size:1.12rem;max-width:850px;color:var(--muted);line-height:1.9}.verdict{background:var(--navy);color:#fff;border-radius:var(--radius);padding:30px 34px;margin-top:28px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px}.verdict .eyebrow{color:#a4dbce}.verdict h2{font-size:1.45rem}.verdict p{margin-bottom:0;color:#e0e9ed;font-size:.94rem}.delta{font-size:2.75rem;font-weight:750;line-height:1.25;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.delta small{font-size:.85rem;letter-spacing:0;color:#b9d7d8;font-weight:500}.ci{margin:9px 0 5px;font-variant-numeric:tabular-nums;font-size:1rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:25px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}.stat{padding:20px 25px}.stat+.stat{border-left:1px solid var(--line)}.stat b{display:block;font-size:1.8rem;font-weight:720;line-height:1.4;letter-spacing:-.03em}.stat span{font-size:.82rem;color:var(--muted)}.toc{display:flex;flex-wrap:wrap;gap:8px 23px;padding:20px 0;border-block:1px solid var(--line);font-size:.88rem}.toc a{text-decoration:none}.section{padding:48px 0;border-bottom:1px solid var(--line)}.section-header{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:20px}.section-header h2{margin:0}.section-num{font-size:.79rem;color:var(--teal);font-weight:700;letter-spacing:.08em}.section-intro{max-width:850px;color:var(--muted)}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}.table-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px}table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.65}caption{text-align:left;padding:18px 20px 8px;font-weight:700;color:var(--ink)}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}thead th{background:#eef1ec;color:var(--muted);font-size:.79rem;font-weight:700;white-space:nowrap}tbody tr:last-child>*{border-bottom:0}tbody th{font-weight:650}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.condition{white-space:nowrap}.key-row{background:#edf6ef}.note{font-size:.85rem;color:var(--muted);margin:14px 0 0}.callout{border-left:4px solid var(--teal);padding:15px 20px;background:var(--teal-soft);border-radius:0 12px 12px 0;margin:22px 0 0;font-size:.93rem}.callout.warn{border-color:var(--orange);background:var(--orange-soft)}.callout p:last-child{margin-bottom:0}.figure{margin:26px 0 0;padding:20px;background:white;border:1px solid var(--line);border-radius:var(--radius)}.figure img{width:100%;height:auto;display:block}.figure figcaption{font-size:.84rem;color:var(--muted);margin:17px 4px 0}.figure a{display:block}.figure figcaption a{display:inline}details{margin-top:22px}summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:.9rem}details[open] summary{margin-bottom:15px}.timeline{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:25px 0 0;counter-reset:phase}.timeline li{counter-increment:phase;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}.timeline li::before{content:"0" counter(phase);display:block;color:var(--teal);font-size:.8rem;letter-spacing:.1em;margin-bottom:10px;font-weight:750}.timeline p{margin:0;color:var(--muted);font-size:.87rem}.timeline h3{font-size:1rem}.specs{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin:0}.specs>div{border-bottom:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:110px 1fr;gap:12px}.specs dt{font-size:.8rem;color:var(--muted)}.specs dd{margin:0;font-size:.88rem;font-weight:600}.specs code{font-size:.78rem}.status-ok{color:var(--teal);font-weight:700}.status-no{color:var(--orange);font-weight:700}.plan-box{background:#fff8eb;border:1px solid #e8ccaa;border-radius:var(--radius);padding:30px}.plan-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}.plan-header .pill{flex-shrink:0}.plan-total{font-size:2.25rem;letter-spacing:-.045em;font-weight:750;color:var(--orange);line-height:1.3}.plan-total small{display:block;font-size:.8rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:5px}.steps{padding-left:22px;margin-bottom:0}.steps li{padding-left:5px;margin-bottom:9px;font-size:.9rem}.limitations{margin:0;padding-left:22px}.limitations li{padding-left:5px;margin-bottom:12px;font-size:.92rem}.hashes{font-size:.84rem}.hashes dt{font-weight:700;margin-top:18px}.hashes dd{margin:5px 0 0}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}code.hash{display:block;background:#eef1ec;padding:9px 12px;border-radius:7px;line-height:1.65;word-break:break-all}.download-list{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.download{border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-size:.83rem;background:var(--paper);text-decoration:none;font-weight:650}.download:hover{border-color:var(--teal)}.resource-links{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:.87rem}.footer{padding-top:28px;padding-bottom:40px;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:30px}.print-button{padding:5px 12px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--ink);font-size:.8rem;cursor:pointer}.no-margin{margin-bottom:0}
+@media(max-width:760px){.wrap{padding-inline:22px}.site-head{align-items:flex-start}.head-meta{max-width:130px;text-align:right}.hero{padding-top:38px}.verdict{grid-template-columns:1fr;padding:25px;gap:22px}.stats{grid-template-columns:1fr}.stat{padding:14px 22px;display:flex;align-items:baseline;justify-content:space-between;gap:15px}.stat b{font-size:1.5rem}.stat+.stat{border-left:0;border-top:1px solid var(--line)}.two-col,.specs{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr;gap:12px}.timeline li{padding:18px}.section{padding-block:35px}.section-header{display:block}.section-num{display:block;margin-bottom:8px}.plan-header{display:block}.plan-header .pill{margin-bottom:18px}.plan-box{padding:22px}.figure{padding:10px}.figure figcaption{margin-inline:4px}.footer{display:block}.print-button{margin-top:10px}.delta{font-size:2.45rem}}
+@media(max-width:440px){.timeline{grid-template-columns:1fr}.toc{gap:10px 18px}.specs>div{grid-template-columns:90px 1fr}th,td{padding:12px 14px}.brand{max-width:175px}.section-header h2{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;color:#152839;font-size:10pt}.wrap{max-width:none;padding-inline:0}.hero{padding-top:20px}.site-head{padding-top:0}.toc,.skip,.print-button{display:none}.section{padding-block:24px}.verdict,.card,.plan-box,.figure,.table-wrap,.timeline li,.stats{break-inside:avoid;box-shadow:none}.verdict{background:#edf4f3;color:#152839;border:1px solid #b5cbc5}.verdict p,.verdict .eyebrow,.delta small{color:#274f55}h1{font-size:27pt}h2{font-size:17pt}.delta{font-size:26pt}a{color:inherit}.figure{padding:10px}table{font-size:9pt}.note{font-size:9pt}.section-header{margin-bottom:12px}.footer{padding-bottom:0}.hashes code{font-size:8pt}details:not([open]){display:none}}
+.forest{margin:26px 0 0;padding:22px 20px 14px;background:white;border:1px solid var(--line);border-radius:var(--radius)}.forest svg{width:100%;height:auto;display:block;min-width:560px}.forest .scroll{overflow-x:auto}.forest figcaption{font-size:.84rem;color:var(--muted);margin:12px 4px 0}.fx-label{font-size:13px;fill:var(--ink);font-weight:650}.fx-sub{font-size:11.5px;fill:var(--muted)}.fx-val{font-size:12.5px;fill:var(--ink);font-variant-numeric:tabular-nums}.fx-tick{font-size:11.5px;fill:var(--muted);font-variant-numeric:tabular-nums}.fx-row:hover .fx-hit{fill:#eef4f1}.back{font-size:.88rem;margin-bottom:18px;display:inline-block}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="wrap site-head">
+  <a class="brand" href="../index.html">GEN AI RESEARCH <span>/ RESULTS / A·B 보완</span></a>
+  <span class="head-meta">결과 정리 · 2026.11.26<br>Qwen · GSM8K · 사후 보완</span>
+</header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="eyebrow">A·B 보완 실험 · 기존 방법과의 비교</div>
+    <div class="pills"><span class="pill">본시험 A·B 완료</span><span class="pill pending">사후 보완 비교 · 확증 분석 아님</span></div>
+    <h1 id="title">GUE는 선행 연구의 Uniform보다<br>오류를 더 잘 찾는가?</h1>
+    <p class="lead">같은 모델·같은 문항에 노이즈 없는 표집(A)과 선행 연구의 원형 Uniform 노이즈(B)를 추가로 생성해 기존 C·D·E와 나란히 놓았습니다. <strong>GUE가 수치상 조금 높지만 우열은 확정되지 않았습니다.</strong></p>
+    <div class="verdict">
+      <div><div class="eyebrow">주 비교 · D − B</div><h2>신뢰구간이 0을 포함<br>우열 미확정</h2><p>GUE(D)가 Uniform(B)보다 낫다고도, 같다고도 말할 수 없습니다.<br>구간 상한은 V1.4의 동등성 범위 ±0.02도 넘습니다.</p></div>
+      <div><div class="delta">+0.0125 <small>AUROC 차이</small></div><div class="ci">95% CI [−0.0033, +0.0285]</div><p>첫 8응답 기준입니다. V1.4의 ‘두 K8 묶음 평균’과 다른 추정량이며<br>V1.4의 D−C 결론을 대체하지 않습니다.</p></div>
+    </div>
+    <div class="stats" aria-label="보완 실험 규모"><div class="stat"><b>1,319</b><span>GSM8K 공식 시험 문항 전체 · 오류 라벨 450개</span></div><div class="stat"><b>23,504</b><span>새로 생성한 응답 (개발 2,400 + 시험 21,104)</span></div><div class="stat"><b>α<sub>B</sub> = 0.09</b><span>개발 50문항에서 사전 규칙으로 선택</span></div></div>
+  </section>
+  <nav class="toc" aria-label="보고서 목차"><a href="#results">결과</a><a href="#reading">읽는 법</a><a href="#alpha">B의 α 선택</a><a href="#design">설계와 실행</a><a href="#limits">한계</a><a href="#evidence">자료</a><a href="../index.html">V1.4 본 보고서 →</a></nav>
+
+  <section class="section" id="results" aria-labelledby="results-title">
+    <div class="section-header"><h2 id="results-title">다섯 조건의 결과</h2><span class="section-num">01 / RESULTS</span></div>
+    <p class="section-intro">A와 B가 이번에 새로 생성한 조건입니다. C·D·E는 기존 본시험 응답 16개 중 <strong>앞 8개(k=0..7)</strong>만 써서 다시 계산했습니다. 오류 라벨은 기존과 같은 Greedy 답의 오류 또는 INVALID입니다.</p>
+    <div class="table-wrap"><table><caption>조건별 지표 · test 1,319문항, 조건마다 첫 8응답(10,552응답)</caption><thead><tr><th scope="col">조건</th><th class="num" scope="col">AUROC</th><th class="num" scope="col">AUPRC</th><th class="num" scope="col">K8 다수결 정확도</th><th class="num" scope="col">INVALID</th><th class="num" scope="col">잘림</th><th class="num" scope="col">평균 고유 답 수</th></tr></thead><tbody>
+<tr><th scope="row" class="condition">A · 무잡음 T=0.5 <span class="pill" style="margin-left:6px">신규</span></th><td class="num">0.8568</td><td class="num">0.7105</td><td class="num">75.36%</td><td class="num">4.77%</td><td class="num">0.19%</td><td class="num">2.817</td></tr>
+<tr><th scope="row" class="condition">B · 원형 Uniform α=0.09 <span class="pill" style="margin-left:6px">신규</span></th><td class="num">0.8572</td><td class="num">0.7053</td><td class="num">76.04%</td><td class="num">6.14%</td><td class="num">0.28%</td><td class="num">2.933</td></tr>
+<tr><th scope="row" class="condition">C · Gaussian</th><td class="num">0.8644</td><td class="num">0.7089</td><td class="num">75.28%</td><td class="num">4.95%</td><td class="num">0.34%</td><td class="num">2.970</td></tr>
+<tr class="key-row"><th scope="row" class="condition">D · GUE</th><td class="num">0.8697</td><td class="num">0.7209</td><td class="num">76.95%</td><td class="num">4.78%</td><td class="num">0.20%</td><td class="num">3.002</td></tr>
+<tr><th scope="row" class="condition">E · 주변분포 iid</th><td class="num">0.8528</td><td class="num">0.6996</td><td class="num">77.79%</td><td class="num">4.51%</td><td class="num">0.23%</td><td class="num">2.964</td></tr></tbody></table></div>
+    <p class="note">C·D·E의 값이 <a href="../index.html">V1.4 본 보고서</a>(0.8651 / 0.8634 / 0.8608)와 다른 것은 추정량이 다르기 때문입니다. 본 보고서는 두 K8 묶음의 평균, 이 표는 첫 묶음 하나입니다.</p>
+
+    <figure class="forest" aria-labelledby="forest-cap">
+      <div class="scroll">
+      <svg viewBox="0 0 720 262" role="img" aria-label="다섯 비교의 AUROC 차이와 95% 신뢰구간. 모든 구간이 0을 포함한다.">
+        <rect x="292.9" y="20" width="251.4" height="200" fill="#eef4f1"/>
+        <line x1="418.6" y1="14" x2="418.6" y2="224" stroke="#182c42" stroke-width="1.5"/>
+        <line x1="292.9" y1="20" x2="292.9" y2="224" stroke="#b9c6c0" stroke-dasharray="3 4"/>
+        <line x1="544.3" y1="20" x2="544.3" y2="224" stroke="#b9c6c0" stroke-dasharray="3 4"/>
+        <line x1="230" y1="224" x2="690" y2="224" stroke="#d9dfd9"/>
+        <text class="fx-tick" x="292.9" y="242" text-anchor="middle">−0.02</text>
+        <text class="fx-tick" x="418.6" y="242" text-anchor="middle">0</text>
+        <text class="fx-tick" x="544.3" y="242" text-anchor="middle">+0.02</text>
+        <text class="fx-tick" x="670" y="242" text-anchor="middle">+0.04</text>
+        <text class="fx-tick" x="418.6" y="258" text-anchor="middle">AUROC 차이 (오른쪽일수록 앞 조건이 높음)</text>
+
+        <g class="fx-row"><title>D − B (주 비교): +0.0125, 95% CI [−0.0033, +0.0285], SE 0.0081</title>
+          <rect class="fx-hit" x="0" y="22" width="720" height="38" fill="transparent"/>
+          <text class="fx-label" x="8" y="38">D − B</text><text class="fx-sub" x="8" y="53">GUE − Uniform · 주 비교</text>
+          <line x1="397.9" y1="41" x2="597.6" y2="41" stroke="#096c65" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="496.9" cy="41" r="7" fill="#096c65" stroke="#fff" stroke-width="2"/>
+          <text class="fx-val" x="608" y="45">+0.0125</text></g>
+        <g class="fx-row"><title>B − A: +0.0004, 95% CI [−0.0157, +0.0162], SE 0.0081</title>
+          <rect class="fx-hit" x="0" y="62" width="720" height="38" fill="transparent"/>
+          <text class="fx-label" x="8" y="78">B − A</text><text class="fx-sub" x="8" y="93">Uniform − 무잡음</text>
+          <line x1="319.9" y1="81" x2="520.2" y2="81" stroke="#096c65" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="421.4" cy="81" r="5" fill="#096c65" stroke="#fff" stroke-width="2"/>
+          <text class="fx-val" x="530" y="85">+0.0004</text></g>
+        <g class="fx-row"><title>C − B: +0.0072, 95% CI [−0.0088, +0.0230], SE 0.0081</title>
+          <rect class="fx-hit" x="0" y="102" width="720" height="38" fill="transparent"/>
+          <text class="fx-label" x="8" y="118">C − B</text><text class="fx-sub" x="8" y="133">Gaussian − Uniform</text>
+          <line x1="363.3" y1="121" x2="563.2" y2="121" stroke="#096c65" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="463.9" cy="121" r="5" fill="#096c65" stroke="#fff" stroke-width="2"/>
+          <text class="fx-val" x="573" y="125">+0.0072</text></g>
+        <g class="fx-row"><title>D − A: +0.0129, 95% CI [−0.0020, +0.0280], SE 0.0076</title>
+          <rect class="fx-hit" x="0" y="142" width="720" height="38" fill="transparent"/>
+          <text class="fx-label" x="8" y="158">D − A</text><text class="fx-sub" x="8" y="173">GUE − 무잡음</text>
+          <line x1="406.3" y1="161" x2="594.4" y2="161" stroke="#096c65" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="499.7" cy="161" r="5" fill="#096c65" stroke="#fff" stroke-width="2"/>
+          <text class="fx-val" x="605" y="165">+0.0129</text></g>
+        <g class="fx-row"><title>D − C: +0.0052, 95% CI [−0.0100, +0.0204], SE 0.0078</title>
+          <rect class="fx-hit" x="0" y="182" width="720" height="38" fill="transparent"/>
+          <text class="fx-label" x="8" y="198">D − C</text><text class="fx-sub" x="8" y="213">GUE − Gaussian</text>
+          <line x1="355.4" y1="201" x2="547.1" y2="201" stroke="#096c65" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="451.6" cy="201" r="5" fill="#096c65" stroke="#fff" stroke-width="2"/>
+          <text class="fx-val" x="557" y="205">+0.0052</text></g>
+      </svg>
+      </div>
+      <figcaption id="forest-cap">점은 AUROC 차이, 선은 95% 신뢰구간입니다. 굵은 세로선이 0이며 <strong>다섯 구간 모두 0에 걸쳐 있습니다.</strong> 옅은 띠는 V1.4에서 쓴 동등성 범위 ±0.02로, 참고용입니다(이 보완 실험에 등록한 판정 기준은 아닙니다). 정확한 수치는 아래 표에 있습니다.</figcaption>
+    </figure>
+
+    <div class="table-wrap" style="margin-top:22px"><table><caption>문제 단위 짝지은 bootstrap 비교 · 첫 8응답 AUROC</caption><thead><tr><th scope="col">비교</th><th scope="col">구분</th><th class="num" scope="col">AUROC 차이</th><th scope="col">95% 신뢰구간</th><th class="num" scope="col">SE</th><th scope="col">읽는 법</th></tr></thead><tbody>
+<tr class="key-row"><th scope="row">D − B</th><td>주 비교</td><td class="num">+0.0125</td><td>[−0.0033, +0.0285]</td><td class="num">0.0081</td><td>GUE 대 선행 연구의 Uniform · 우열 미확정</td></tr>
+<tr><th scope="row">B − A</th><td>보조</td><td class="num">+0.0004</td><td>[−0.0157, +0.0162]</td><td class="num">0.0081</td><td>Uniform 주입이 무잡음 표집보다 나은지 · 차이 거의 0</td></tr>
+<tr><th scope="row">C − B</th><td>보조</td><td class="num">+0.0072</td><td>[−0.0088, +0.0230]</td><td class="num">0.0081</td><td>Gaussian 대 Uniform · 우열 미확정</td></tr>
+<tr><th scope="row">D − A</th><td>보조</td><td class="num">+0.0129</td><td>[−0.0020, +0.0280]</td><td class="num">0.0076</td><td>GUE 주입이 무잡음 표집보다 나은지 · 우열 미확정</td></tr>
+<tr><th scope="row">D − C</th><td>보조</td><td class="num">+0.0052</td><td>[−0.0100, +0.0204]</td><td class="num">0.0078</td><td>첫 K8 기준 참고값 · 확정 결론은 V1.4의 −0.0017</td></tr></tbody></table></div>
+    <p class="note">다섯 비교 모두 10,000회 시도·10,000회 유효·제외 0회, percentile 95% CI, RNG 키 [10, 1001]. 보조 비교에는 다중 비교 보정을 하지 않았습니다.</p>
+  </section>
+
+  <section class="section" id="reading" aria-labelledby="reading-title">
+    <div class="section-header"><h2 id="reading-title">이 결과로 말할 수 있는 것</h2><span class="section-num">02 / READING</span></div>
+    <div class="two-col"><div class="card"><h3>말할 수 있는 것</h3><ul class="limitations"><li><strong>GUE와 Uniform의 차이는 확정되지 않았다.</strong> 점추정은 GUE가 0.0125 높지만 구간이 0을 포함합니다.</li><li><strong>이 환경에서 Uniform 주입은 무잡음 표집 대비 개선을 보이지 않았다.</strong> B−A는 +0.0004입니다. 선행 연구가 보고한 개선이 이 모델·데이터·8응답 설정에서는 재현되지 않았습니다.</li><li><strong>노이즈의 유무와 모양은 AUROC를 0.01 안팎으로만 움직였다.</strong> 다섯 조건의 AUROC가 0.853~0.870에 모여 있습니다.</li></ul></div><div class="card"><h3>말할 수 없는 것</h3><ul class="limitations"><li>“GUE가 기존 방법보다 우수하다.” 구간이 0을 포함합니다.</li><li>“GUE와 Uniform은 동등하다.” 구간 상한 +0.0285가 ±0.02 밖이고, 동등성 판정을 사전에 등록하지도 않았습니다.</li><li>“선행 연구의 결과가 틀렸다.” 모델·데이터·응답 수·α 탐색 범위가 원논문과 다릅니다. 같은 방법을 다른 환경에 적용한 결과입니다.</li><li>“D−C 부호가 바뀌었다.” 첫 K8은 +0.0052, 두 묶음 평균은 −0.0017이며 둘 다 0을 포함합니다. 어느 8개를 쓰느냐로 부호가 바뀔 만큼 차이가 작다는 뜻입니다.</li></ul></div></div>
+    <div class="callout warn"><p><strong>B의 INVALID 비율이 가장 높습니다(6.14%).</strong> 다른 조건은 4.5~5.0%입니다. 평균이 0이 아닌 양의 편향 노이즈가 출력 형식을 조금 더 깨뜨린 것으로 보이지만, 원인을 따로 검증하지는 않았습니다.</p></div>
+  </section>
+
+  <section class="section" id="alpha" aria-labelledby="alpha-title">
+    <div class="section-header"><h2 id="alpha-title">B의 노이즈 세기 선택</h2><span class="section-num">03 / ALPHA SELECTION</span></div>
+    <p class="section-intro">시험 문항을 보기 전에 개발 50문항에서 α 여섯 개를 돌려 하나를 골랐습니다. 규칙은 V1.4와 같습니다. A 대비 다수결 정확도 하락 ≤ 0.05, INVALID 증가 ≤ 0.05인 후보 중 최고 AUROC에서 0.005 이내인 가장 작은 α.</p>
+    <div class="table-wrap"><table><caption>개발 50문항(오류 라벨 8개) · 문항당 8응답</caption><thead><tr><th scope="col">α</th><th class="num" scope="col">다수결 정확도</th><th class="num" scope="col">INVALID</th><th class="num" scope="col">AUROC</th><th scope="col">기준 통과</th></tr></thead><tbody>
+<tr><th scope="row">A (기준, 노이즈 없음)</th><td class="num">0.90</td><td class="num">0.0200</td><td class="num">0.7440</td><td>—</td></tr>
+<tr><th scope="row">0.01</th><td class="num">0.90</td><td class="num">0.0225</td><td class="num">0.7753</td><td class="status-ok">통과</td></tr>
+<tr><th scope="row">0.03</th><td class="num">0.96</td><td class="num">0.0275</td><td class="num">0.8943</td><td class="status-ok">통과</td></tr>
+<tr><th scope="row">0.05</th><td class="num">0.92</td><td class="num">0.0275</td><td class="num">0.8616</td><td class="status-ok">통과</td></tr>
+<tr><th scope="row">0.07</th><td class="num">0.96</td><td class="num">0.0325</td><td class="num">0.9211</td><td class="status-ok">통과</td></tr>
+<tr class="key-row"><th scope="row">0.09 · 선택</th><td class="num">0.92</td><td class="num">0.0450</td><td class="num">0.9762</td><td class="status-ok">통과</td></tr>
+<tr><th scope="row">0.11</th><td class="num">0.92</td><td class="num">0.0475</td><td class="num">0.8601</td><td class="status-ok">통과</td></tr></tbody></table></div>
+    <div class="callout warn"><p><strong>이 표의 AUROC는 α를 고르는 용도로만 봐야 합니다.</strong> 오류 문항이 8개뿐이라 값이 0.78~0.98로 크게 흔들립니다. 선택된 α=0.09의 개발 AUROC는 0.976이었지만 시험 1,319문항에서는 0.857이었습니다. 0.09가 Qwen에서 Uniform의 최적 세기라고 말할 수 없습니다.</p></div>
+  </section>
+
+  <section class="section" id="design" aria-labelledby="design-title">
+    <div class="section-header"><h2 id="design-title">설계와 실행</h2><span class="section-num">04 / DESIGN</span></div>
+    <dl class="specs"><div><dt>모델·데이터</dt><dd>Qwen2.5-1.5B-Instruct · GSM8K test 1,319문항 (V1.4와 동일)</dd></div><div><dt>새로 생성</dt><dd>A(노이즈 없음, T=0.5), B(Uniform U(0, α), 평균 제거·정규화 없음)</dd></div><div><dt>재사용</dt><dd>C·D·E 응답의 k=0..7, Greedy 오류 라벨 (해시 고정)</dd></div><div><dt>주입 위치</dt><dd>19~27층 MLP 활성 출력 (V1.4와 동일)</dd></div><div><dt>응답 수</dt><dd>문항당 8개 · seed set 0 · T=0.5</dd></div><div><dt>추정량</dt><dd>첫 8응답의 답 엔트로피 AUROC</dd></div><div><dt>주 비교</dt><dd>D − B · 보조 B−A, C−B, D−A, D−C</dd></div><div><dt>실행 환경</dt><dd>NVIDIA T4 16 GB · torch 2.6.0 · Python 3.12</dd></div><div><dt>실행 시간</dt><dd>11.25 16:41 → 11.26 12:42 (KST), 약 20시간</dd></div><div><dt>고정 시점</dt><dd>α 선택 직후 LOCK 기록, 이후 시험 생성</dd></div></dl>
+    <p class="note">B의 α는 절대 크기(0.09)이고 C·D·E의 α(0.174)는 층별 활성 크기에 대한 상대값이어서 두 숫자를 직접 비교할 수 없습니다. 기존 실행기·설정·V1.4 LOCK과 결과는 수정하지 않았고, 새 산출물은 별도 경로에 만들었습니다. 코드는 저장소의 <code>followup_ab/</code>, 절차는 <a href="https://github.com/kim1034/2026-GenAI-project/blob/main/docs/AB_%EB%B3%B4%EC%99%84_GPU_%EC%8B%A4%ED%96%89%EA%B0%80%EC%9D%B4%EB%93%9C.md">실행 가이드</a>에 있습니다.</p>
+  </section>
+
+  <section class="section" id="limits" aria-labelledby="limits-title">
+    <div class="section-header"><h2 id="limits-title">결론을 사용할 때의 한계</h2><span class="section-num">05 / LIMITATIONS</span></div>
+    <div class="two-col"><div class="card"><h3>설계의 한계</h3><ul class="limitations"><li><strong>사후 보완 비교입니다.</strong> C·D·E 결과를 본 뒤에 추가했고, V1.4의 사전 등록 분석에 포함되지 않습니다.</li><li>추정량이 V1.4와 다릅니다(첫 K8 대 두 K8 묶음 평균). V1.4의 D−C 결론을 대체하지 않습니다.</li><li>B의 α는 개발 50문항·단일 seed로 골랐습니다.</li><li>한 모델·한 과제·생성 seed 하나에 한정합니다. 원논문의 모델과 수치를 재현한 것이 아닙니다.</li></ul></div><div class="card"><h3>실행 환경의 한계</h3><ul class="limitations"><li>새 A·B는 T4에서 8행 배치로, 기존 C·D·E와 Greedy 라벨은 A5000에서 16행·1행 배치로 생성했습니다.</li><li><strong>두 환경의 응답 일치율은 측정하지 않았습니다.</strong> 계획에 있던 사전 대조(smoke) 단계를 일정상 생략했습니다. 환경 차이가 조건 간 차이에 섞였을 가능성을 배제하지 못합니다.</li><li>문제 단위 bootstrap은 이미 생성한 응답을 조건으로 합니다. 생성 seed의 변동은 반영되지 않습니다.</li><li>인간 2인 검토·서명은 이번에도 이루어지지 않았습니다.</li></ul></div></div>
+  </section>
+
+  <section class="section" id="evidence" aria-labelledby="evidence-title">
+    <div class="section-header"><h2 id="evidence-title">공유 데이터와 근거</h2><span class="section-num">06 / PROVENANCE</span></div>
+    <p class="section-intro">집계 수치와 선택·고정 기록을 그대로 올렸습니다. 개별 응답(약 33 MB)과 노이즈 뱅크는 저장소에 올리지 않고 로컬에 보관합니다.</p>
+    <div class="download-list"><a class="download" href="data/analysis.json" download>분석 원 수치 analysis.json ↓</a><a class="download" href="data/metrics.csv" download>조건별 metrics.csv ↓</a><a class="download" href="data/comparisons.csv" download>비교 comparisons.csv ↓</a><a class="download" href="data/selection.json" download>α 선택 기록 selection.json ↓</a><a class="download" href="data/LOCK.json" download>보완 실험 LOCK.json ↓</a><a class="download" href="data/pip_freeze.txt" download>실행 환경 pip_freeze.txt ↓</a></div>
+    <div class="two-col"><div class="card"><h3>관련 문서</h3><div class="resource-links"><a href="../index.html">V1.4 본 보고서</a><a href="../plan.md">A·B 보완 계획 초안</a><a href="data/report.md">분석 자동 출력 report.md</a><a href="https://github.com/kim1034/2026-GenAI-project/blob/main/reports/%EC%8B%A4%ED%97%98_%EC%A2%85%ED%95%A9%EC%A0%95%EB%A6%AC.md">실험 종합 정리</a></div><p class="note">결과 묶음(응답·매니페스트·로그 포함) SHA256은 원격과 로컬에서 일치를 확인했습니다.</p><code class="hash">a8144d6a27a78ca756e274a3c4a7b3de0cbd3ec84d19237830a87c9739b7b9fe</code></div><div class="card"><h3>고정 식별자</h3><dl class="hashes"><dt>plan.json · SHA256</dt><dd><code class="hash">a8eb6d040e5a106ad631989b2b2ddafa69316b3cecbd00b2322e82dc3035a94d</code></dd><dt>보완 LOCK.json · SHA256</dt><dd><code class="hash">5cc1f756de08eaa034282f7b505485e9d87f849e91f6c56f5af055c086682e48</code></dd><dt>기본 설정(base.yaml) · SHA256 · V1.4와 동일</dt><dd><code class="hash">1600c02d147b8da517cfa5d30c836666bf9b718b740b898d597dca42dffb5259</code></dd></dl></div></div>
+  </section>
+</main>
+<footer class="wrap footer"><p>2026 생성형 AI 프로젝트 · 팀 공유용 A·B 보완 결과<br>V1.4의 확증 분석과 분리한 사후 보완 비교입니다. 외부 라이브러리·추적기 없이 열립니다.</p><button class="print-button" id="print-button" type="button">인쇄 / PDF 저장</button></footer>
+<script>document.getElementById('print-button').addEventListener('click',function(){window.print();});</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+{
+  "study_id": "followup1_qwen_ab_completion",
+  "status_of_inference": "post_hoc_supplement_after_seeing_C_D_E",
+  "estimand": "first_k8_answer_entropy_auroc",
+  "k": 8,
+  "problems": 1319,
+  "positive_labels": 450,
+  "selected_alpha_B": 0.09,
+  "selection_reason": "ok",
+  "metrics": {
+    "A": {
+      "problems": 1319,
+      "responses": 10552,
+      "maj_acc": 0.7536012130401819,
+      "mean_unique8": 2.816527672479151,
+      "mean_unique8_first_subset": 2.816527672479151,
+      "invalid": 0.047668688400303263,
+      "truncated": 0.0018953752843062926,
+      "positive_labels": 450,
+      "auroc": 0.8567676767676768,
+      "label_classes_complete": true,
+      "fa": 0.15463176064441886,
+      "hit": 0.7447222222222222,
+      "sel": 2.7693847819311594,
+      "auprc": 0.7105083753458921,
+      "run_id": "fu1_test_test_A_aNA_T0.50_NA_s0_k8_v2_56c9bec96a68583d"
+    },
+    "B": {
+      "problems": 1319,
+      "responses": 10552,
+      "maj_acc": 0.7604245640636846,
+      "mean_unique8": 2.9332827899924183,
+      "mean_unique8_first_subset": 2.9332827899924183,
+      "invalid": 0.06141015921152388,
+      "truncated": 0.002843062926459439,
+      "positive_labels": 450,
+      "auroc": 0.8572151898734177,
+      "label_classes_complete": true,
+      "fa": 0.1720368239355581,
+      "hit": 0.7752777777777777,
+      "sel": 2.809616449974512,
+      "auprc": 0.7053074602872211,
+      "run_id": "fu1_test_test_B_a0.0900_T0.50_B0_s0_k8_v2_9e6ad987e9280d5a"
+    },
+    "C": {
+      "problems": 1319,
+      "responses": 10552,
+      "maj_acc": 0.7528430629264594,
+      "mean_unique8": 2.9704321455648217,
+      "mean_unique8_first_subset": 2.9704321455648217,
+      "invalid": 0.04946929492039424,
+      "truncated": 0.003411675511751327,
+      "positive_labels": 450,
+      "auroc": 0.8644239867024677,
+      "label_classes_complete": true,
+      "fa": 0.1707422324510932,
+      "hit": 0.7741666666666667,
+      "sel": 2.8123659560276293,
+      "auprc": 0.7089303691638302,
+      "run_id": "test_C_a0.1740_T0.50_B0_s0_k16_v2_bbae766c5128f03e"
+    },
+    "D": {
+      "problems": 1319,
+      "responses": 10552,
+      "maj_acc": 0.7695223654283548,
+      "mean_unique8": 3.0022744503411674,
+      "mean_unique8_first_subset": 3.0022744503411674,
+      "invalid": 0.047763457164518575,
+      "truncated": 0.0019901440485216074,
+      "positive_labels": 450,
+      "auroc": 0.8696713975194987,
+      "label_classes_complete": true,
+      "fa": 0.1720368239355581,
+      "hit": 0.7705555555555555,
+      "sel": 2.7827109608504803,
+      "auprc": 0.7209496927503414,
+      "run_id": "test_D_a0.1740_T0.50_B0_s0_k16_v2_bbae766c5128f03e"
+    },
+    "E": {
+      "problems": 1319,
+      "responses": 10552,
+      "maj_acc": 0.7778620166793025,
+      "mean_unique8": 2.963608794541319,
+      "mean_unique8_first_subset": 2.963608794541319,
+      "invalid": 0.045109931766489766,
+      "truncated": 0.002274450341167551,
+      "positive_labels": 450,
+      "auroc": 0.8527912031709499,
+      "label_classes_complete": true,
+      "fa": 0.17433831990794016,
+      "hit": 0.775,
+      "sel": 2.7919499498332794,
+      "auprc": 0.6995885559496167,
+      "run_id": "test_E_a0.1740_T0.50_B0_s0_k16_v2_bbae766c5128f03e"
+    }
+  },
+  "comparisons": [
+    {
+      "comparison": "D-B",
+      "role": "primary",
+      "delta": 0.012456207646081019,
+      "ci95_low": -0.0032828511352505085,
+      "ci95_high": 0.028488463198242008,
+      "se": 0.008064574512105798
+    },
+    {
+      "comparison": "B-A",
+      "role": "secondary",
+      "delta": 0.000447513105740871,
+      "ci95_low": -0.015693923917508755,
+      "ci95_high": 0.01617335616769057,
+      "se": 0.008079868241057159
+    },
+    {
+      "comparison": "C-B",
+      "role": "secondary",
+      "delta": 0.007208796829049957,
+      "ci95_low": -0.0087945691504787,
+      "ci95_high": 0.02300830059476179,
+      "se": 0.008120998392151406
+    },
+    {
+      "comparison": "D-A",
+      "role": "secondary",
+      "delta": 0.01290372075182189,
+      "ci95_low": -0.0019590500898746,
+      "ci95_high": 0.02796990023279046,
+      "se": 0.007647224646742867
+    },
+    {
+      "comparison": "D-C",
+      "role": "secondary",
+      "delta": 0.005247410817031062,
+      "ci95_low": -0.010042803876648708,
+      "ci95_high": 0.02044391263657407,
+      "se": 0.007759585932845349
+    }
+  ],
+  "bootstrap": {
+    "attempted": 10000,
+    "valid": 10000,
+    "skipped": 0,
+    "key": [
+      10,
+      1001
+    ],
+    "global_seed": 2026
+  },
+  "lock_sha256": "5cc1f756de08eaa034282f7b505485e9d87f849e91f6c56f5af055c086682e48",
+  "plan_sha256": "a8eb6d040e5a106ad631989b2b2ddafa69316b3cecbd00b2322e82dc3035a94d",
+  "config_sha256": "1600c02d147b8da517cfa5d30c836666bf9b718b740b898d597dca42dffb5259",
+  "generated_at_utc": "2026-11-26T03:42:36.139630+00:00",
+  "note": "기존 V1.4의 '두 K8 묶음 평균 AUROC'와 다른 추정량(첫 K8)이다. V1.4 D-C 결과를 대체하지 않는다."
+}

@@ -24,7 +24,8 @@
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="title">
     <div class="eyebrow">교란 기반 오류 탐지 실험</div>
-    <div class="pills"><span class="pill">승인된 V1.4 범위 완료</span><span class="pill pending">A·B 본시험 미실행</span></div>
+    <div class="pills"><span class="pill">승인된 V1.4 범위 완료</span><span class="pill">A·B 보완 완료 · 2026.11.26</span></div>
+    <div class="callout" style="margin:0 0 26px"><p><strong>2026.11.26 추가:</strong> 무잡음 표집(A)과 원형 Uniform(B)의 본시험을 사후 보완 실험으로 마쳤습니다. 주 비교 D−B는 +0.0125, 95% CI [−0.0033, +0.0285]로 우열 미확정입니다. <a href="followup_ab/index.html">A·B 보완 결과 보기 →</a><br>아래 본문은 2026.11.16 시점의 V1.4 기록이며, A·B를 ‘미실행’으로 적은 부분은 그 시점 기준입니다.</p></div>
     <h1 id="title">GUE와 Gaussian 교란,<br>오류 탐지 성능은 얼마나 다를까?</h1>
     <p class="lead">한 모델·한 과제의 고정 조건에서 두 방법의 AUROC 차이는 사전 허용 범위 안에 있었습니다. <strong>GUE의 우월성을 확인한 결과는 아닙니다.</strong> 완료한 비교와 남은 기준선을 구분해 공유합니다.</p>
     <div class="verdict">
@@ -33,7 +34,7 @@
     </div>
     <div class="stats" aria-label="완료된 본시험 규모"><div class="stat"><b>1,319</b><span>GSM8K 공식 시험 문항 전체</span></div><div class="stat"><b>64,631</b><span>Greedy 1 + C·D·E 각 16응답</span></div><div class="stat"><b>2 × K8</b><span>겹치지 않는 두 묶음의 AUROC 평균</span></div></div>
   </section>
-  <nav class="toc" aria-label="보고서 목차"><a href="#results">결과와 그림</a><a href="#scope">완료·미완료 범위</a><a href="#methods">고정 조건</a><a href="#process">수행 단계</a><a href="#proposal">A/B 보완 초안</a><a href="#limits">해석의 한계</a><a href="#evidence">데이터·재현 근거</a></nav>
+  <nav class="toc" aria-label="보고서 목차"><a href="#results">결과와 그림</a><a href="#scope">완료·미완료 범위</a><a href="#methods">고정 조건</a><a href="#process">수행 단계</a><a href="#proposal">A/B 보완 초안</a><a href="followup_ab/index.html">A·B 보완 결과 →</a><a href="#limits">해석의 한계</a><a href="#evidence">데이터·재현 근거</a></nav>
 
   <section class="section" id="results" aria-labelledby="results-title">
     <div class="section-header"><h2 id="results-title">세 조건의 최종 결과</h2><span class="section-num">01 / COMPLETED RESULTS</span></div>
@@ -71,7 +72,7 @@
 
   <section class="section" id="proposal" aria-labelledby="proposal-title">
     <div class="section-header"><h2 id="proposal-title">다음 GPU의 A/B 보완안</h2><span class="section-num">05 / PROPOSAL ONLY</span></div>
-    <div class="plan-box"><div class="plan-header"><div><h3>기존 확증 결과와 분리한 사후 보완 비교</h3><p>새 주 비교 후보는 D−B입니다. 현재 결과를 알고 세운 초안이며, 기존 PR6 분석을 다시 쓰지 않습니다.</p></div><span class="pill pending">미등록 · 미실행 · 0/1회</span></div>
+    <div class="plan-box"><div class="plan-header"><div><h3>기존 확증 결과와 분리한 사후 보완 비교</h3><p>새 주 비교 후보는 D−B입니다. 현재 결과를 알고 세운 초안이며, 기존 PR6 분석을 다시 쓰지 않습니다.</p></div><span class="pill"><a href="followup_ab/index.html" style="color:inherit">2026.11.26 실행 완료 · 결과 보기</a></span></div>
     <div class="table-wrap"><table><caption>제안된 신규 응답 수 · 논리 K=8, seed set 0</caption><thead><tr><th scope="col">제안 항목</th><th scope="col">계산</th><th class="num" scope="col">신규 응답</th></tr></thead><tbody><tr><th scope="row">A · 무잡음 T=0.5</th><td>1,319문항 × 8</td><td class="num">10,552</td></tr><tr><th scope="row">B · Uniform</th><td>1,319문항 × 8</td><td class="num">10,552</td></tr><tr><th scope="row">B 개발 선택</th><td>6개 α × 고정 첫 50문항 × 8</td><td class="num">2,400</td></tr><tr><th scope="row">C·D·E / Greedy</th><td>기존 k=0..7 / 고정 오류 라벨 재사용 검증</td><td class="num">0</td></tr></tbody></table></div>
     <div class="two-col" style="margin-top:24px"><div><div class="plan-total">23,504<small>계획상 신규 응답 합계 · 소량 기술 검증 별도</small></div><p class="note">B 개발 격자: 0.01, 0.03, 0.05, 0.07, 0.09, 0.11. 원형 Uniform은 평균 제거·고정 노름 정규화를 적용하지 않으며, C·D의 상대 α와 단위가 다릅니다.</p></div><div><h3>30시간 목표 · 실측 전 소요시간 미정</h3><p class="note no-margin">준비·분석·백업을 포함해 30시간 안쪽을 목표로 하는 초안입니다. 새 GPU의 K8 배치 효율, B 생성 속도와 긴 응답 분포를 아직 측정하지 않아 완료 시간을 보장하지 않습니다. 기술 검증과 실측 뒤 최종 목록을 고정해야 합니다.</p></div></div>
     <ol class="steps"><li>별도 실행·분석 namespace에서 원본과 재사용 조건을 검증합니다.</li><li>고정 개발 문항으로 K8 속도·메모리·결정성·재개를 확인합니다. K16의 첫8과 새 K8 배치가 자동으로 같다고 가정하지 않습니다.</li><li>B 선택 규칙·목록·설정·분석을 새 LOCK에 등록한 뒤 A/B 본실행을 진행하는 안입니다.</li><li>C·D·E는 성능을 보고 고르지 않고 k=0..7만 사용합니다. 새 첫 K8 추정량을 기존 두 K8 AUROC 평균과 구분합니다.</li></ol>
