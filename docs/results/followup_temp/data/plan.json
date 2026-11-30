@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "study_id": "followup2_qwen_temperature_baseline",
+  "status_of_inference": "registered_before_test_generation",
+  "design_source": "reports/온도기준선_실험_인계서.md",
+  "base_config": "configs/generated/followup_temp/base_fp32.yaml",
+  "expected_config_sha256": "e0b848eeea84ab7fc270efd19c426bdf4ebae4dca8cc8ec8b0e04e80005a2aa9",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5080",
+    "vram": "16303 MiB",
+    "note": "인계서는 RTX 4060 Ti를 대상으로 썼으나 2026-11-29 사용자 결정으로 이 PC(RTX 5080 16GB)에서 실행한다. 인계서 1.1절의 16GB 분기(float32, 16행 한 번)를 따른다."
+  },
+  "software": {
+    "python": "3.12.10",
+    "torch": "2.7.1+cu128",
+    "transformers": "4.50.0",
+    "note": "인계서가 고정한 torch 2.6.0+cu124는 RTX 50 시리즈(sm_120)를 지원하지 않아 2.7.1+cu128을 쓴다. V1.4(torch 2.6.0)와 다른 점이며 다리 측정(C' - V1.4 C)이 그 영향을 함께 잰다."
+  },
+  "precision": {
+    "weights": "float32",
+    "logits": "float32",
+    "noise_add": "float32"
+  },
+  "seed_set": 0,
+  "k": 16,
+  "batch_rows": 16,
+  "smoke": {
+    "required": true,
+    "split": "dev_select",
+    "first_n": 10,
+    "conditions": [["A", 0.5], ["C", 0.174]],
+    "rerun_first_n": 2,
+    "gates": ["no_nonfinite_logits", "rerun_token_identity_eq_1"],
+    "report_only": ["answer_agreement_vs_v14_rows_0_15"]
+  },
+  "dev": {
+    "split": "dev_select",
+    "first_n": 200,
+    "temperature_grid": [0.5, 0.6, 0.7, 0.8, 1.0],
+    "upper_edge_extra": 1.2,
+    "optional_conditions": [["C", 0.174]]
+  },
+  "selection": {
+    "baseline": ["A", 0.5],
+    "max_acc_drop": 0.05,
+    "max_invalid_increase": 0.05,
+    "tie_tolerance": 0.005,
+    "tie_break": "smallest_T",
+    "edge_min_gain": 0.005,
+    "special_case": "T_best == 0.5 -> Ap = A(0.5), generated on test"
+  },
+  "test": {
+    "split": "test",
+    "n": 1319,
+    "new_conditions": [["Ap", "T_best"], ["Cprime", 0.174]],
+    "optional_conditions": [["A05", 0.5]]
+  },
+  "analysis": {
+    "estimand": "mean_auroc_over_two_disjoint_k8_subsets",
+    "primary": ["Cprime", "Ap"],
+    "primary_analysis_no": 101,
+    "practical_delta": 0.02,
+    "bridge": {"pair": ["Cprime", "C_v14"], "analysis_no": 106},
+    "secondary": [{"pair": ["Ap", "A05"], "analysis_no": 104, "requires": "A05"}],
+    "matched_strength": {"analysis_no": 105, "requires": "A05"},
+    "dev_projection": {"pair": ["Cprime", "Ap"], "analysis_no": 107, "requires": "dev Cprime", "se_review_threshold": 0.007},
+    "bootstrap_attempts": 10000,
+    "global_seed": 2026
+  },
+  "forecast_gate_hours": 48,
+  "reuse": {
+    "test_greedy": {
+      "run_id": "test_greedy_aNA_T0.00_NA_s0_k1_v2_35a0b069422900bb",
+      "output_sha256": "79793fdedb6c52f73db1337e893f4b4036076063e0e1e2d7952fe29e3f36dc0c",
+      "manifest_sha256": "88bebfdfbff6ae3b6145c0be97967a7b280d50be4db632557e865e7030b6d34f",
+      "problems": 1319
+    },
+    "dev_select_greedy": {
+      "run_id": "dev_select_greedy_aNA_T0.00_NA_s0_k1",
+      "output_sha256": "f3ae572e6ac81c06e0a1c7967b30e93a8b23f48d8a18dd0b4dfdf4f33208ca77",
+      "manifest_sha256": "40d3eddbdd99f71d56975a2e38df212b8aee186f1c76f7a8d83e98094ea87510",
+      "problems": 200
+    },
+    "test_C": {
+      "run_id": "test_C_a0.1740_T0.50_B0_s0_k16_v2_bbae766c5128f03e",
+      "output_sha256": "97ba92999f37062882d48944a0187c782b73b6f90e6e626ec72f06b03331924e",
+      "manifest_sha256": "25d76efea597051e4d2db6e4620b17b7dfcbdb95efde26b0ec23b4c5b5d9ec7a",
+      "problems": 1319
+    },
+    "dev_select_A": {
+      "run_id": "dev_select_A_aNA_T0.50_NA_s0_k16_v2_56c9bec96a68583d",
+      "output_sha256": "aebe4864a50283add7a5798e26003f88919b4478adc3ca76d7dc8ac77324b0b6",
+      "manifest_sha256": "e2ef531604e5763ac4ea7cc18c37e9f84801278d1f26fc637619c2e0e700d786",
+      "problems": 200
+    },
+    "dev_select_C": {
+      "run_id": "dev_select_C_a0.1740_T0.50_B0_s0_k16_v2_bbae766c5128f03e",
+      "output_sha256": "ea3ecee0855795e2ff2fd5a53c7e70f0268e251bf1cb25f601c3535e9f3c9f95",
+      "manifest_sha256": "bced1de8b058b3599b31c427a8cf00fef078fa86bf5a555d2d05434e14bacfee",
+      "problems": 200
+    }
+  }
+}
