@@ -1,0 +1,237 @@
+{
+  "study_id": "followup2_qwen_temperature_baseline",
+  "status_of_inference": "registered_before_test_generation",
+  "estimand": "mean_auroc_over_two_disjoint_k8_subsets",
+  "k": 16,
+  "problems": 1319,
+  "positive_labels": 450,
+  "t_best": 0.5,
+  "c_alpha": 0.174,
+  "practical_delta": 0.02,
+  "precision": {
+    "weights": "float32",
+    "logits": "float32",
+    "noise_add": "float32"
+  },
+  "batch_rows": 16,
+  "hardware": {
+    "gpu_name": "NVIDIA GeForce RTX 5080",
+    "gpu_total_memory": 17066360832,
+    "gpu_max_memory_bytes_dev": 9729177088
+  },
+  "metrics": {
+    "Ap": {
+      "problems": 1319,
+      "responses": 21104,
+      "maj_acc": 0.7630780894617134,
+      "mean_unique8": 2.806292645943897,
+      "mean_unique8_first_subset": 2.816527672479151,
+      "invalid": 0.04719484457922669,
+      "truncated": 0.002416603487490523,
+      "positive_labels": 450,
+      "auroc": 0.860152154455952,
+      "label_classes_complete": true,
+      "fa": 0.15304948216340622,
+      "hit": 0.7461111111111111,
+      "sel": 2.788858796136155,
+      "auprc": 0.7131197475446609,
+      "strength_F": 0.3553828658074299,
+      "k_curve": {
+        "2": 0.7347094361334868,
+        "4": 0.8256914077483698,
+        "8": 0.860152154455952,
+        "16": 0.8785730724971232
+      },
+      "auroc_invalid_drop": 0.8529657332821889,
+      "auroc_invalid_merge": 0.8625872650556197,
+      "auroc_first_k8": 0.8567676767676768,
+      "run_id": "fu2_test_test_A_aNA_T0.50_NA_s0_k16_v2_56c9bec96a68583d"
+    },
+    "Cprime": {
+      "problems": 1319,
+      "responses": 21104,
+      "maj_acc": 0.7615617892342684,
+      "mean_unique8": 2.971948445792267,
+      "mean_unique8_first_subset": 2.968915845337377,
+      "invalid": 0.0491849886277483,
+      "truncated": 0.0027482941622441245,
+      "positive_labels": 450,
+      "auroc": 0.8648964326812428,
+      "label_classes_complete": true,
+      "fa": 0.17160529344073647,
+      "hit": 0.7790277777777778,
+      "sel": 2.8343024065793063,
+      "auprc": 0.7112000762691402,
+      "strength_F": 0.3788381349507202,
+      "k_curve": {
+        "2": 0.7404217811021608,
+        "4": 0.8282898606316328,
+        "8": 0.8648964326812428,
+        "16": 0.8784221966500446
+      },
+      "auroc_invalid_drop": 0.8593792353918935,
+      "auroc_invalid_merge": 0.8674165707710012,
+      "auroc_first_k8": 0.8640455184758982,
+      "run_id": "fu2_test_test_C_a0.1740_T0.50_B0_s0_k16_v2_bbae766c5128f03e"
+    },
+    "A05": {
+      "problems": 1319,
+      "responses": 21104,
+      "maj_acc": 0.7630780894617134,
+      "mean_unique8": 2.806292645943897,
+      "mean_unique8_first_subset": 2.816527672479151,
+      "invalid": 0.04719484457922669,
+      "truncated": 0.002416603487490523,
+      "positive_labels": 450,
+      "auroc": 0.860152154455952,
+      "label_classes_complete": true,
+      "fa": 0.15304948216340622,
+      "hit": 0.7461111111111111,
+      "sel": 2.788858796136155,
+      "auprc": 0.7131197475446609,
+      "strength_F": 0.3553828658074299,
+      "k_curve": {
+        "2": 0.7347094361334868,
+        "4": 0.8256914077483698,
+        "8": 0.860152154455952,
+        "16": 0.8785730724971232
+      },
+      "auroc_invalid_drop": 0.8529657332821889,
+      "auroc_invalid_merge": 0.8625872650556197,
+      "auroc_first_k8": 0.8567676767676768,
+      "run_id": "fu2_test_test_A_aNA_T0.50_NA_s0_k16_v2_56c9bec96a68583d"
+    },
+    "C_v14": {
+      "problems": 1319,
+      "responses": 21104,
+      "maj_acc": 0.7611827141774071,
+      "mean_unique8": 2.9727065959059895,
+      "mean_unique8_first_subset": 2.9704321455648217,
+      "invalid": 0.04927975739196361,
+      "truncated": 0.0027482941622441245,
+      "positive_labels": 450,
+      "auroc": 0.8650856667945276,
+      "label_classes_complete": true,
+      "fa": 0.17153337169159955,
+      "hit": 0.7790277777777778,
+      "sel": 2.834808422774615,
+      "auprc": 0.7116170851823036,
+      "strength_F": 0.3787907505686126,
+      "k_curve": {
+        "2": 0.7404937028512978,
+        "4": 0.8284695051783659,
+        "8": 0.8650856667945276,
+        "16": 0.8786063163278351
+      },
+      "auroc_invalid_drop": 0.8595333077611558,
+      "auroc_invalid_merge": 0.8675412351361719,
+      "auroc_first_k8": 0.8644239867024677,
+      "run_id": "test_C_a0.1740_T0.50_B0_s0_k16_v2_bbae766c5128f03e"
+    }
+  },
+  "comparisons": [
+    {
+      "comparison": "Cprime-Ap",
+      "delta": 0.004744278225290888,
+      "ci95_low": -0.0060709681676752595,
+      "ci95_high": 0.015657776991424042,
+      "se": 0.005482095601514224,
+      "subset_deltas": [
+        0.007277841708221322,
+        0.0022107147423604534
+      ],
+      "bootstrap": {
+        "attempted": 10000,
+        "valid": 10000,
+        "skipped": 0,
+        "key": [
+          10,
+          101
+        ],
+        "global_seed": 2026
+      },
+      "role": "primary",
+      "verdict": 7,
+      "sensitivity": {
+        "first_k8_only": {
+          "delta": 0.007277841708221322,
+          "ci95": [
+            -0.008036400260957746,
+            0.023079574818255472
+          ]
+        },
+        "invalid_drop": 0.006413502109704594,
+        "invalid_merge": 0.004829305715381538
+      }
+    },
+    {
+      "comparison": "Cprime-C_v14",
+      "delta": -0.00018923411328475304,
+      "ci95_low": -0.0004072768507686342,
+      "ci95_high": -2.7951534705167324e-05,
+      "se": 9.790449021222077e-05,
+      "subset_deltas": [
+        -0.00037846822656950607,
+        0.0
+      ],
+      "bootstrap": {
+        "attempted": 10000,
+        "valid": 10000,
+        "skipped": 0,
+        "key": [
+          10,
+          106
+        ],
+        "global_seed": 2026
+      },
+      "role": "bridge",
+      "within_practical_delta": true
+    }
+  ],
+  "matched_strength": null,
+  "dev_matched_false_alarm": {
+    "Cprime_fa": 0.1359848484848485,
+    "Cprime_hit": 0.8285714285714286,
+    "Cprime_auroc": 0.8787445887445887,
+    "temperature_curve": [
+      {
+        "temperature": 0.5,
+        "fa": 0.1215909090909091,
+        "hit": 0.8285714285714286,
+        "auroc": 0.8569696969696969
+      },
+      {
+        "temperature": 0.6,
+        "fa": 0.14242424242424243,
+        "hit": 0.8517857142857143,
+        "auroc": 0.8556709956709957
+      },
+      {
+        "temperature": 0.7,
+        "fa": 0.16022727272727272,
+        "hit": 0.8428571428571429,
+        "auroc": 0.8612121212121212
+      },
+      {
+        "temperature": 0.8,
+        "fa": 0.19696969696969696,
+        "hit": 0.8660714285714286,
+        "auroc": 0.8486147186147186
+      },
+      {
+        "temperature": 1.0,
+        "fa": 0.29659090909090907,
+        "hit": 0.9,
+        "auroc": 0.8006926406926407
+      }
+    ],
+    "within_curve": true,
+    "temperature_hit_at_Cprime_fa": 0.8415259740259741,
+    "temperature_auroc_at_Cprime_fa": 0.8446320346320346
+  },
+  "lock_sha256": "31bea025c21b96ee586b47be00096c738b5c63ad806e77ecf573980e6d33a851",
+  "plan_sha256": "9c2a1ed8b64a168659742ecfc15dd2675741aa35f1b6476dfdc137ccbfa78e9f",
+  "config_sha256": "e0b848eeea84ab7fc270efd19c426bdf4ebae4dca8cc8ec8b0e04e80005a2aa9",
+  "python": "3.12.10",
+  "generated_at_utc": "2026-11-30T10:50:31.718780+00:00"
+}

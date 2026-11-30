@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Qwen/GSM8K 환경에서 온도만 조정한 표집(A′)과 Gaussian 노이즈 주입(C′)을 같은 환경에서 새로 생성해 비교한 실험 결과. AUROC 차이와 신뢰구간, 온도 선택 과정, 한계와 근거 자료.">
+<title>온도 기준선 실험 결과 · 노이즈 주입 대 온도 표집</title>
+<style>
+:root{--bg:#f6f4ee;--paper:#fffefa;--ink:#182c42;--muted:#526376;--teal:#096c65;--teal-soft:#e6f2ec;--orange:#9c4a10;--orange-soft:#fff0dc;--line:#d9dfd9;--navy:#163447;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}a{color:var(--teal);text-underline-offset:.22em}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #bb5b16;outline-offset:5px}button{font:inherit}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2rem,4.7vw,3.65rem);line-height:1.25;letter-spacing:-.055em;margin-bottom:26px;max-width:850px}h2{font-size:clamp(1.5rem,2.5vw,2rem);line-height:1.4;letter-spacing:-.035em;margin-bottom:15px}h3{font-size:1.13rem;line-height:1.5;margin-bottom:12px}p{margin-bottom:16px}strong{font-weight:750}.wrap{max-width:1170px;margin:auto;padding:0 38px}.skip{position:absolute;top:-80px;left:20px;z-index:5;padding:10px 16px;background:white}.skip:focus{top:10px}.site-head{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}.brand{font-size:.91rem;letter-spacing:.04em;font-weight:750;text-decoration:none;color:var(--ink)}.brand span{color:var(--teal)}.head-meta{font-size:.82rem;color:var(--muted)}.hero{padding:60px 0 40px}.eyebrow{text-transform:uppercase;font-size:.75rem;letter-spacing:.14em;font-weight:750;color:var(--teal);margin-bottom:14px}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:30px;padding:4px 12px;font-size:.78rem;font-weight:700;background:var(--teal-soft);color:var(--teal)}.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.pill.pending{color:var(--orange);background:var(--orange-soft)}.lead{font-size:1.12rem;max-width:850px;color:var(--muted);line-height:1.9}.verdict{background:var(--navy);color:#fff;border-radius:var(--radius);padding:30px 34px;margin-top:28px;display:grid;grid-template-columns:1.1fr 1fr;gap:30px}.verdict .eyebrow{color:#a4dbce}.verdict h2{font-size:1.45rem}.verdict p{margin-bottom:0;color:#e0e9ed;font-size:.94rem}.delta{font-size:2.75rem;font-weight:750;line-height:1.25;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.delta small{font-size:.85rem;letter-spacing:0;color:#b9d7d8;font-weight:500}.ci{margin:9px 0 5px;font-variant-numeric:tabular-nums;font-size:1rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:25px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper)}.stat{padding:20px 25px}.stat+.stat{border-left:1px solid var(--line)}.stat b{display:block;font-size:1.8rem;font-weight:720;line-height:1.4;letter-spacing:-.03em}.stat span{font-size:.82rem;color:var(--muted)}.toc{display:flex;flex-wrap:wrap;gap:8px 23px;padding:20px 0;border-block:1px solid var(--line);font-size:.88rem}.toc a{text-decoration:none}.section{padding:48px 0;border-bottom:1px solid var(--line)}.section-header{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:20px}.section-header h2{margin:0}.section-num{font-size:.79rem;color:var(--teal);font-weight:700;letter-spacing:.08em}.section-intro{max-width:850px;color:var(--muted)}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}.table-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px}table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.65}caption{text-align:left;padding:18px 20px 8px;font-weight:700;color:var(--ink)}th,td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}thead th{background:#eef1ec;color:var(--muted);font-size:.79rem;font-weight:700;white-space:nowrap}tbody tr:last-child>*{border-bottom:0}tbody th{font-weight:650}.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.condition{white-space:nowrap}.key-row{background:#edf6ef}.note{font-size:.85rem;color:var(--muted);margin:14px 0 0}.callout{border-left:4px solid var(--teal);padding:15px 20px;background:var(--teal-soft);border-radius:0 12px 12px 0;margin:22px 0 0;font-size:.93rem}.callout.warn{border-color:var(--orange);background:var(--orange-soft)}.callout p:last-child{margin-bottom:0}.figure{margin:26px 0 0;padding:20px;background:white;border:1px solid var(--line);border-radius:var(--radius)}.figure img{width:100%;height:auto;display:block}.figure figcaption{font-size:.84rem;color:var(--muted);margin:17px 4px 0}.figure a{display:block}.figure figcaption a{display:inline}details{margin-top:22px}summary{cursor:pointer;color:var(--teal);font-weight:700;font-size:.9rem}details[open] summary{margin-bottom:15px}.timeline{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:25px 0 0;counter-reset:phase}.timeline li{counter-increment:phase;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px}.timeline li::before{content:"0" counter(phase);display:block;color:var(--teal);font-size:.8rem;letter-spacing:.1em;margin-bottom:10px;font-weight:750}.timeline p{margin:0;color:var(--muted);font-size:.87rem}.timeline h3{font-size:1rem}.specs{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin:0}.specs>div{border-bottom:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:110px 1fr;gap:12px}.specs dt{font-size:.8rem;color:var(--muted)}.specs dd{margin:0;font-size:.88rem;font-weight:600}.specs code{font-size:.78rem}.status-ok{color:var(--teal);font-weight:700}.status-no{color:var(--orange);font-weight:700}.plan-box{background:#fff8eb;border:1px solid #e8ccaa;border-radius:var(--radius);padding:30px}.plan-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px}.plan-header .pill{flex-shrink:0}.plan-total{font-size:2.25rem;letter-spacing:-.045em;font-weight:750;color:var(--orange);line-height:1.3}.plan-total small{display:block;font-size:.8rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:5px}.steps{padding-left:22px;margin-bottom:0}.steps li{padding-left:5px;margin-bottom:9px;font-size:.9rem}.limitations{margin:0;padding-left:22px}.limitations li{padding-left:5px;margin-bottom:12px;font-size:.92rem}.hashes{font-size:.84rem}.hashes dt{font-weight:700;margin-top:18px}.hashes dd{margin:5px 0 0}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}code.hash{display:block;background:#eef1ec;padding:9px 12px;border-radius:7px;line-height:1.65;word-break:break-all}.download-list{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.download{border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-size:.83rem;background:var(--paper);text-decoration:none;font-weight:650}.download:hover{border-color:var(--teal)}.resource-links{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:.87rem}.footer{padding-top:28px;padding-bottom:40px;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:30px}.print-button{padding:5px 12px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--ink);font-size:.8rem;cursor:pointer}.no-margin{margin-bottom:0}
+@media(max-width:760px){.wrap{padding-inline:22px}.site-head{align-items:flex-start}.head-meta{max-width:130px;text-align:right}.hero{padding-top:38px}.verdict{grid-template-columns:1fr;padding:25px;gap:22px}.stats{grid-template-columns:1fr}.stat{padding:14px 22px;display:flex;align-items:baseline;justify-content:space-between;gap:15px}.stat b{font-size:1.5rem}.stat+.stat{border-left:0;border-top:1px solid var(--line)}.two-col,.specs{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr;gap:12px}.timeline li{padding:18px}.section{padding-block:35px}.section-header{display:block}.section-num{display:block;margin-bottom:8px}.plan-header{display:block}.plan-header .pill{margin-bottom:18px}.plan-box{padding:22px}.figure{padding:10px}.figure figcaption{margin-inline:4px}.footer{display:block}.print-button{margin-top:10px}.delta{font-size:2.45rem}}
+@media(max-width:440px){.timeline{grid-template-columns:1fr}.toc{gap:10px 18px}.specs>div{grid-template-columns:90px 1fr}th,td{padding:12px 14px}.brand{max-width:175px}.section-header h2{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;color:#152839;font-size:10pt}.wrap{max-width:none;padding-inline:0}.hero{padding-top:20px}.site-head{padding-top:0}.toc,.skip,.print-button{display:none}.section{padding-block:24px}.verdict,.card,.plan-box,.figure,.table-wrap,.timeline li,.stats{break-inside:avoid;box-shadow:none}.verdict{background:#edf4f3;color:#152839;border:1px solid #b5cbc5}.verdict p,.verdict .eyebrow,.delta small{color:#274f55}h1{font-size:27pt}h2{font-size:17pt}.delta{font-size:26pt}a{color:inherit}.figure{padding:10px}table{font-size:9pt}.note{font-size:9pt}.section-header{margin-bottom:12px}.footer{padding-bottom:0}.hashes code{font-size:8pt}details:not([open]){display:none}}
+.forest{margin:26px 0 0;padding:22px 20px 14px;background:white;border:1px solid var(--line);border-radius:var(--radius)}.forest svg{width:100%;height:auto;display:block;min-width:560px}.forest .scroll{overflow-x:auto}.forest figcaption{font-size:.84rem;color:var(--muted);margin:12px 4px 0}.fx-label{font-size:13px;fill:var(--ink);font-weight:650}.fx-sub{font-size:11.5px;fill:var(--muted)}.fx-val{font-size:12.5px;fill:var(--ink);font-variant-numeric:tabular-nums}.fx-tick{font-size:11.5px;fill:var(--muted);font-variant-numeric:tabular-nums}.fx-row:hover .fx-hit{fill:#eef4f1}.back{font-size:.88rem;margin-bottom:18px;display:inline-block}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+<header class="wrap site-head">
+  <a class="brand" href="../index.html">GEN AI RESEARCH <span>/ RESULTS / 온도 기준선</span></a>
+  <span class="head-meta">결과 정리 · 2026.11.30<br>Qwen · GSM8K · 사전 고정 비교</span>
+</header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <a class="back" href="../index.html">← V1.4 본 보고서</a>
+    <div class="eyebrow">온도 기준선(A′) 실험 · 노이즈 없이 온도만 조정한 기준선</div>
+    <div class="pills"><span class="pill">본시험 A′·C′ 완료</span><span class="pill">시험 생성 전 LOCK 공개</span></div>
+    <h1 id="title">노이즈 주입은 온도만 조정한<br>표집보다 오류를 더 잘 찾는가?</h1>
+    <p class="lead">개발 문항에서 가장 좋은 온도를 먼저 고른 뒤, 그 온도의 무잡음 표집(A′)과 Gaussian 노이즈 주입(C′)을 같은 PC에서 새로 생성해 비교했습니다. <strong>두 방법의 오류 탐지 성능은 사전에 정한 범위(±0.02) 안에서 같았습니다.</strong></p>
+    <div class="verdict">
+      <div><div class="eyebrow">주 비교 · C′ − A′</div><h2>신뢰구간이 ±0.02 안<br>실용적으로 동등</h2><p>Gaussian 노이즈를 넣어도 온도 표집만 한 것보다 탐지 성능이 의미 있게 오르지 않았습니다.<br>판정 기준과 분석 방법은 시험 응답을 만들기 전에 고정했습니다.</p></div>
+      <div><div class="delta">+0.0047 <small>AUROC 차이</small></div><div class="ci">95% CI [−0.0061, +0.0157]</div><p>응답 16개를 8개씩 두 묶음으로 나눠 구한 AUROC의 평균입니다.<br>V1.4의 주 분석과 같은 추정량입니다.</p></div>
+    </div>
+    <div class="stats" aria-label="실험 규모"><div class="stat"><b>1,319</b><span>GSM8K 공식 시험 문항 전체 · 오류 라벨 450개</span></div><div class="stat"><b>61,408</b><span>새로 생성한 응답 (개발 19,200 + 시험 42,208)</span></div><div class="stat"><b>T<sub>best</sub> = 0.5</b><span>개발 200문항에서 사전 규칙으로 선택</span></div></div>
+  </section>
+  <nav class="toc" aria-label="보고서 목차"><a href="#results">결과</a><a href="#reading">읽는 법</a><a href="#temperature">온도 선택</a><a href="#design">설계와 실행</a><a href="#limits">한계</a><a href="#evidence">자료</a><a href="../followup_ab/index.html">A·B 보완 결과 →</a></nav>
+
+  <section class="section" id="results" aria-labelledby="results-title">
+    <div class="section-header"><h2 id="results-title">시험 결과</h2><span class="section-num">01 / RESULTS</span></div>
+    <p class="section-intro">A′와 C′는 이번에 이 PC에서 새로 생성했습니다. 맨 아래 행은 V1.4에서 A5000으로 생성했던 같은 조건(C)의 기존 응답으로, 환경이 바뀌어도 결과가 유지되는지 보는 참고값입니다. 오류 라벨은 기존과 같은 Greedy 답의 오류 또는 INVALID입니다.</p>
+    <div class="table-wrap"><table><caption>조건별 지표 · test 1,319문항, 조건마다 16응답(21,104응답)</caption><thead><tr><th scope="col">조건</th><th class="num" scope="col">AUROC</th><th class="num" scope="col">AUPRC</th><th class="num" scope="col">K8 다수결 정확도</th><th class="num" scope="col">INVALID</th><th class="num" scope="col">잘림</th><th class="num" scope="col">평균 고유 답 수</th></tr></thead><tbody>
+<tr><th scope="row" class="condition">A′ · 무잡음 T=0.5 <span class="pill" style="margin-left:6px">신규</span></th><td class="num">0.8602</td><td class="num">0.7131</td><td class="num">76.31%</td><td class="num">4.72%</td><td class="num">0.24%</td><td class="num">2.806</td></tr>
+<tr class="key-row"><th scope="row" class="condition">C′ · Gaussian α=0.174 <span class="pill" style="margin-left:6px">신규</span></th><td class="num">0.8649</td><td class="num">0.7112</td><td class="num">76.16%</td><td class="num">4.92%</td><td class="num">0.27%</td><td class="num">2.972</td></tr>
+<tr><th scope="row" class="condition">C · V1.4 기존 응답 (A5000)</th><td class="num">0.8651</td><td class="num">0.7116</td><td class="num">76.12%</td><td class="num">4.93%</td><td class="num">0.27%</td><td class="num">2.973</td></tr></tbody></table></div>
+    <p class="note">AUROC는 두 K8 묶음의 평균입니다. 선택된 온도가 0.5여서 A′는 기존 A(T=0.5)와 같은 조건이 됐고, 계획에 있던 A′ − A(0.5) 비교와 일치 강도 분석은 해당 사항이 없어졌습니다.</p>
+
+    <figure class="forest" aria-labelledby="forest-cap">
+      <div class="scroll">
+      <svg viewBox="0 0 720 182" role="img" aria-label="세 비교의 AUROC 차이와 95% 신뢰구간. 주 비교의 구간은 0을 포함하고 ±0.02 안에 있다.">
+        <rect x="292.9" y="20" width="251.4" height="120" fill="#eef4f1"/>
+        <line x1="418.6" y1="14" x2="418.6" y2="144" stroke="#182c42" stroke-width="1.5"/>
+        <line x1="292.9" y1="20" x2="292.9" y2="144" stroke="#b9c6c0" stroke-dasharray="3 4"/>
+        <line x1="544.3" y1="20" x2="544.3" y2="144" stroke="#b9c6c0" stroke-dasharray="3 4"/>
+        <line x1="230" y1="144" x2="690" y2="144" stroke="#d9dfd9"/>
+        <text class="fx-tick" x="292.9" y="162" text-anchor="middle">−0.02</text>
+        <text class="fx-tick" x="418.6" y="162" text-anchor="middle">0</text>
+        <text class="fx-tick" x="544.3" y="162" text-anchor="middle">+0.02</text>
+        <text class="fx-tick" x="670" y="162" text-anchor="middle">+0.04</text>
+        <text class="fx-tick" x="418.6" y="178" text-anchor="middle">AUROC 차이 (오른쪽일수록 앞 조건이 높음)</text>
+
+        <g class="fx-row"><title>C′ − A′ (주 비교): +0.0047, 95% CI [−0.0061, +0.0157], SE 0.0055</title>
+          <rect class="fx-hit" x="0" y="22" width="720" height="38" fill="transparent"/>
+          <text class="fx-label" x="8" y="38">C′ − A′</text><text class="fx-sub" x="8" y="53">Gaussian − 온도 표집 · 주 비교</text>
+          <line x1="380.4" y1="41" x2="517.0" y2="41" stroke="#096c65" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="448.4" cy="41" r="7" fill="#096c65" stroke="#fff" stroke-width="2"/>
+          <text class="fx-val" x="528" y="45">+0.0047</text></g>
+        <g class="fx-row"><title>C′ − A′, 첫 8응답만: +0.0073, 95% CI [−0.0080, +0.0231]</title>
+          <rect class="fx-hit" x="0" y="62" width="720" height="38" fill="transparent"/>
+          <text class="fx-label" x="8" y="78">C′ − A′ (첫 K8)</text><text class="fx-sub" x="8" y="93">민감도 · 묶음 하나만 사용</text>
+          <line x1="368.1" y1="81" x2="563.7" y2="81" stroke="#096c65" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="464.3" cy="81" r="5" fill="#096c65" stroke="#fff" stroke-width="2"/>
+          <text class="fx-val" x="574" y="85">+0.0073</text></g>
+        <g class="fx-row"><title>C′ − C(V1.4) (다리 측정): −0.0002, 95% CI [−0.0004, −0.0000], SE 0.0001</title>
+          <rect class="fx-hit" x="0" y="102" width="720" height="38" fill="transparent"/>
+          <text class="fx-label" x="8" y="118">C′ − C (V1.4)</text><text class="fx-sub" x="8" y="133">다리 측정 · 환경 차이</text>
+          <line x1="416.0" y1="121" x2="418.4" y2="121" stroke="#096c65" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="417.4" cy="121" r="5" fill="#096c65" stroke="#fff" stroke-width="2"/>
+          <text class="fx-val" x="430" y="125">−0.0002</text></g>
+      </svg>
+      </div>
+      <figcaption id="forest-cap">점은 AUROC 차이, 선은 95% 신뢰구간입니다. 굵은 세로선이 0이고 옅은 띠는 사전에 정한 동등성 범위 ±0.02입니다. <strong>주 비교의 구간은 0을 포함하면서 띠 안에 완전히 들어 있습니다.</strong> 다리 측정은 구간이 너무 좁아 점에 가려 보입니다.</figcaption>
+    </figure>
+
+    <div class="table-wrap" style="margin-top:22px"><table><caption>문제 단위 짝지은 bootstrap 비교 · 두 K8 묶음 평균 AUROC</caption><thead><tr><th scope="col">비교</th><th scope="col">구분</th><th class="num" scope="col">AUROC 차이</th><th scope="col">95% 신뢰구간</th><th class="num" scope="col">SE</th><th scope="col">읽는 법</th></tr></thead><tbody>
+<tr class="key-row"><th scope="row">C′ − A′</th><td>주 비교 (확증)</td><td class="num">+0.0047</td><td>[−0.0061, +0.0157]</td><td class="num">0.0055</td><td>Gaussian 주입 대 온도 표집 · ±0.02 안에서 동등</td></tr>
+<tr><th scope="row">C′ − C (V1.4)</th><td>다리 측정</td><td class="num">−0.0002</td><td>[−0.0004, −0.0000]</td><td class="num">0.0001</td><td>이 PC와 V1.4 환경의 차이 · 사실상 같은 결과</td></tr></tbody></table></div>
+    <p class="note">각 비교 10,000회 시도·10,000회 유효·제외 0회, percentile 95% CI. RNG 키는 주 비교 [10, 101], 다리 측정 [10, 106]. 확증 비교는 C′ − A′ 하나뿐이며 나머지는 판정 없는 기술 분석입니다.</p>
+
+    <div class="table-wrap" style="margin-top:22px"><table><caption>응답 수에 따른 AUROC (K 곡선)</caption><thead><tr><th scope="col">조건</th><th class="num" scope="col">K=2</th><th class="num" scope="col">K=4</th><th class="num" scope="col">K=8</th><th class="num" scope="col">K=16</th></tr></thead><tbody>
+<tr><th scope="row">A′ · 무잡음 T=0.5</th><td class="num">0.7347</td><td class="num">0.8257</td><td class="num">0.8602</td><td class="num">0.8786</td></tr>
+<tr><th scope="row">C′ · Gaussian α=0.174</th><td class="num">0.7404</td><td class="num">0.8283</td><td class="num">0.8649</td><td class="num">0.8784</td></tr></tbody></table></div>
+    <p class="note">응답을 16개 다 쓰면 두 조건의 AUROC가 0.8786과 0.8784로 거의 같아집니다. 응답 수가 적을 때 C′가 0.003~0.006 높지만 이 차이에는 판정을 붙이지 않았습니다.</p>
+  </section>
+
+  <section class="section" id="reading" aria-labelledby="reading-title">
+    <div class="section-header"><h2 id="reading-title">이 결과로 말할 수 있는 것</h2><span class="section-num">02 / READING</span></div>
+    <div class="two-col"><div class="card"><h3>말할 수 있는 것</h3><ul class="limitations"><li><strong>이 환경에서 Gaussian 노이즈 주입은 온도 표집과 실용적으로 같은 성능을 냈다.</strong> 차이 +0.0047의 구간이 ±0.02 안에 있습니다.</li><li><strong>온도를 올려도 기준선은 더 좋아지지 않았다.</strong> 개발 문항에서 T=0.5~0.8의 AUROC는 0.849~0.861로 비슷했고 T=1.0에서는 0.801로 떨어졌습니다.</li><li><strong>환경이 바뀌어도 결과가 유지됐다.</strong> GPU와 torch 버전이 다른 이 PC에서 다시 만든 C′가 V1.4의 C와 0.0002 차이였습니다.</li><li><strong>A·B 보완의 관찰과 방향이 같다.</strong> 그때 첫 8응답 기준 AUROC는 C 0.8644, A 0.8568로 차이가 0.0076이었습니다(이번 첫 8응답 기준 +0.0073).</li></ul></div><div class="card"><h3>말할 수 없는 것</h3><ul class="limitations"><li>“노이즈 주입은 효과가 없다.” 응답 수가 적을 때는 C′가 수치상 조금 높고, 이 실험은 한 모델·한 과제에 한정됩니다.</li><li>“T=0.5가 최적 온도다.” 개발 200문항(오류 35개)에서 고른 값이고, T=0.7의 개발 AUROC가 수치상 더 높았습니다(동률 허용폭 안).</li><li>“선행 연구의 결과가 틀렸다.” 모델·데이터·라벨 정의가 원논문과 다릅니다.</li><li>“GUE도 온도 표집과 같다.” 이번 실험은 Gaussian(C′)만 새로 생성했습니다. GUE와 Gaussian의 동등성은 V1.4에서 따로 보인 결과입니다.</li></ul></div></div>
+    <div class="callout"><p><strong>분석 출력의 판정 문구:</strong> 판정 7, “±δ 안에서 동등 (CI가 0을 포함하고 ±δ 안). 온도만 맞춰도 노이즈만큼 탐지한다.” 민감도 분석에서도 방향이 같았습니다. INVALID 문항을 제외하면 +0.0064, INVALID를 한 범주로 합치면 +0.0048입니다.</p></div>
+  </section>
+
+  <section class="section" id="temperature" aria-labelledby="temperature-title">
+    <div class="section-header"><h2 id="temperature-title">기준선 온도 선택</h2><span class="section-num">03 / TEMPERATURE SELECTION</span></div>
+    <p class="section-intro">시험 문항을 보기 전에 개발 200문항에서 온도 다섯 개를 돌려 하나를 골랐습니다. 규칙은 V1.4와 같습니다. T=0.5 대비 다수결 정확도 하락 ≤ 0.05, INVALID 증가 ≤ 0.05인 후보 중 최고 AUROC에서 0.005 이내인 가장 작은 온도.</p>
+    <div class="table-wrap"><table><caption>개발 200문항(오류 라벨 35개) · 문항당 16응답</caption><thead><tr><th scope="col">조건</th><th class="num" scope="col">AUROC</th><th class="num" scope="col">다수결 정확도</th><th class="num" scope="col">INVALID</th><th class="num" scope="col">평균 고유 답 수</th><th scope="col">기준 통과</th></tr></thead><tbody>
+<tr class="key-row"><th scope="row">T = 0.5 · 선택</th><td class="num">0.8570</td><td class="num">0.9125</td><td class="num">2.91%</td><td class="num">2.200</td><td class="status-ok">통과</td></tr>
+<tr><th scope="row">T = 0.6</th><td class="num">0.8557</td><td class="num">0.9175</td><td class="num">2.81%</td><td class="num">2.348</td><td class="status-ok">통과</td></tr>
+<tr><th scope="row">T = 0.7</th><td class="num">0.8612</td><td class="num">0.8950</td><td class="num">3.53%</td><td class="num">2.538</td><td class="status-ok">통과</td></tr>
+<tr><th scope="row">T = 0.8</th><td class="num">0.8486</td><td class="num">0.8875</td><td class="num">4.44%</td><td class="num">2.795</td><td class="status-ok">통과</td></tr>
+<tr><th scope="row">T = 1.0</th><td class="num">0.8007</td><td class="num">0.8450</td><td class="num">6.25%</td><td class="num">3.505</td><td class="status-no">탈락 (정확도 하락 0.0675)</td></tr>
+<tr><th scope="row">C′ · Gaussian α=0.174, T=0.5 (참고)</th><td class="num">0.8787</td><td class="num">0.8775</td><td class="num">2.78%</td><td class="num">2.320</td><td>—</td></tr></tbody></table></div>
+    <p class="note">최고 AUROC는 T=0.7(0.8612)이지만 T=0.5와의 차이가 0.0042로 동률 허용폭 0.005 안이어서 가장 작은 온도인 0.5가 선택됐습니다. 선택이 격자의 위쪽 끝이 아니므로 추가 온도(1.2)는 돌리지 않았습니다.</p>
+    <div class="callout warn"><p><strong>개발 문항에서는 C′가 0.022 높게 보였지만 시험에서는 0.005였습니다.</strong> 개발 문항의 차이는 표준오차가 0.015로 커서 그 자체로는 결론을 낼 수 없는 값이었습니다. 오류 문항이 35개뿐인 개발 수치는 온도를 고르는 용도로만 봐야 합니다.</p></div>
+  </section>
+
+  <section class="section" id="design" aria-labelledby="design-title">
+    <div class="section-header"><h2 id="design-title">설계와 실행</h2><span class="section-num">04 / DESIGN</span></div>
+    <dl class="specs"><div><dt>모델·데이터</dt><dd>Qwen2.5-1.5B-Instruct · GSM8K test 1,319문항 (V1.4와 동일)</dd></div><div><dt>새로 생성</dt><dd>A′(노이즈 없음, T=T<sub>best</sub>), C′(Gaussian 상대 α=0.174, T=0.5)</dd></div><div><dt>재사용</dt><dd>Greedy 오류 라벨, V1.4의 C 응답(다리 측정용) · 해시 고정</dd></div><div><dt>주입 위치</dt><dd>19~27층 MLP 활성 출력 (V1.4와 동일)</dd></div><div><dt>응답 수</dt><dd>문항당 16개 · seed set 0</dd></div><div><dt>추정량</dt><dd>두 K8 묶음 AUROC의 평균 (V1.4 주 분석과 동일)</dd></div><div><dt>주 비교</dt><dd>C′ − A′ · 동등성 범위 δ = 0.02</dd></div><div><dt>실행 환경</dt><dd>RTX 5080 16 GB · torch 2.7.1+cu128 · Python 3.12.10 · float32 · 16행 배치</dd></div><div><dt>실행 시간</dt><dd>11.30 06:06 → 19:50 (KST), 약 14시간</dd></div><div><dt>고정 시점</dt><dd>온도 선택 직후 LOCK을 저장소에 공개(commit 52d1c94)한 뒤 시험 생성</dd></div></dl>
+    <ol class="timeline"><li><h3>사전 점검 (smoke)</h3><p>개발 10문항으로 A와 C를 생성하고 2문항을 다시 돌렸습니다. 재실행 토큰 일치 32/32, V1.4 기존 응답과도 160/160 일치.</p></li><li><h3>온도 선택과 고정</h3><p>개발 200문항 × 온도 5개와 C′를 생성(약 4시간)해 T=0.5를 고르고, 계획·코드 해시를 담은 LOCK을 공개했습니다.</p></li><li><h3>시험과 분석</h3><p>A′와 C′를 1,319문항씩 생성(약 9시간 25분)한 뒤, 고정해 둔 분석을 한 번 실행했습니다.</p></li></ol>
+    <p class="note">인계서가 정한 torch 2.6.0은 RTX 50 시리즈를 지원하지 않아 2.7.1을 썼고, 이 차이는 계획 파일에 미리 적어 두었습니다. 기존 실행기·설정·V1.4 LOCK과 결과는 수정하지 않았습니다. 코드는 저장소의 <code>followup_temp/</code>에 있습니다.</p>
+  </section>
+
+  <section class="section" id="limits" aria-labelledby="limits-title">
+    <div class="section-header"><h2 id="limits-title">결론을 사용할 때의 한계</h2><span class="section-num">05 / LIMITATIONS</span></div>
+    <div class="two-col"><div class="card"><h3>설계의 한계</h3><ul class="limitations"><li><strong>선택된 온도가 기존 값과 같습니다.</strong> ‘온도를 조정한 기준선’을 만들려 했지만 규칙이 T=0.5를 골랐습니다. 결과적으로 기존 온도에서의 Gaussian 대 무잡음 비교가 됐습니다.</li><li>온도 격자가 다섯 점뿐이고, 개발 200문항(오류 35개)·단일 seed로 골랐습니다.</li><li>노이즈 조건은 Gaussian 하나입니다. GUE와 Uniform은 이번에 다시 생성하지 않았습니다.</li><li>한 모델·한 과제·생성 seed 하나에 한정합니다.</li></ul></div><div class="card"><h3>실행 환경의 한계</h3><ul class="limitations"><li>GPU와 torch 버전이 V1.4와 다릅니다. 다리 측정에서 차이가 0.0002로 작았지만 0은 아닙니다(구간이 0을 살짝 벗어남).</li><li>Greedy 오류 라벨은 V1.4에서 A5000으로 만든 것을 그대로 썼습니다.</li><li>문제 단위 bootstrap은 이미 생성한 응답을 조건으로 합니다. 생성 seed의 변동은 반영되지 않습니다.</li><li>인간 2인 검토·서명은 이번에도 이루어지지 않았습니다.</li></ul></div></div>
+  </section>
+
+  <section class="section" id="evidence" aria-labelledby="evidence-title">
+    <div class="section-header"><h2 id="evidence-title">공유 데이터와 근거</h2><span class="section-num">06 / PROVENANCE</span></div>
+    <p class="section-intro">집계 수치와 문항별 점수, 선택·고정 기록을 그대로 올렸습니다. 개별 응답과 노이즈 뱅크는 저장소에 올리지 않고 로컬에 보관합니다.</p>
+    <div class="download-list"><a class="download" href="data/analysis.json" download>분석 원 수치 analysis.json ↓</a><a class="download" href="data/metrics.csv" download>조건별 metrics.csv ↓</a><a class="download" href="data/comparisons.csv" download>비교 comparisons.csv ↓</a><a class="download" href="data/per_problem_scores.csv" download>문항별 점수 per_problem_scores.csv ↓</a><a class="download" href="data/selection.json" download>온도 선택 기록 selection.json ↓</a><a class="download" href="data/LOCK.json" download>LOCK.json ↓</a><a class="download" href="data/plan.json" download>계획 plan.json ↓</a><a class="download" href="data/smoke.json" download>사전 점검 smoke.json ↓</a><a class="download" href="data/pip_freeze.txt" download>실행 환경 pip_freeze.txt ↓</a></div>
+    <div class="two-col"><div class="card"><h3>관련 문서</h3><div class="resource-links"><a href="../index.html">V1.4 본 보고서</a><a href="../followup_ab/index.html">A·B 보완 결과</a><a href="data/report.md">분석 자동 출력 report.md</a><a href="https://github.com/kim1034/2026-GenAI-project/blob/main/reports/%EC%8B%A4%ED%97%98_%EC%A2%85%ED%95%A9%EC%A0%95%EB%A6%AC.md">실험 종합 정리</a></div><p class="note">결과 묶음(응답·매니페스트·로그 포함, 18.7 MB)의 SHA256입니다. 묶음은 실행한 PC에 보관합니다.</p><code class="hash">92b92cae4ac6d836af52688cb4ad56cb1d40d98e3a540196c2d61f92832fd1d3</code></div><div class="card"><h3>고정 식별자</h3><dl class="hashes"><dt>plan.json · SHA256</dt><dd><code class="hash">9c2a1ed8b64a168659742ecfc15dd2675741aa35f1b6476dfdc137ccbfa78e9f</code></dd><dt>LOCK.json · SHA256 (실행 시점 파일)</dt><dd><code class="hash">31bea025c21b96ee586b47be00096c738b5c63ad806e77ecf573980e6d33a851</code></dd><dt>기본 설정(base_fp32.yaml) · SHA256</dt><dd><code class="hash">e0b848eeea84ab7fc270efd19c426bdf4ebae4dca8cc8ec8b0e04e80005a2aa9</code></dd></dl></div></div>
+  </section>
+</main>
+<footer class="wrap footer"><p>2026 생성형 AI 프로젝트 · 팀 공유용 온도 기준선 실험 결과<br>시험 생성 전에 계획과 LOCK을 공개한 비교입니다. 외부 라이브러리·추적기 없이 열립니다.</p><button class="print-button" id="print-button" type="button">인쇄 / PDF 저장</button></footer>
+<script>document.getElementById('print-button').addEventListener('click',function(){window.print();});</script>
+</body>
+</html>

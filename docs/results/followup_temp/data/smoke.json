@@ -1,0 +1,76 @@
+{
+  "study_id": "followup2_qwen_temperature_baseline",
+  "plan_sha256": "9c2a1ed8b64a168659742ecfc15dd2675741aa35f1b6476dfdc137ccbfa78e9f",
+  "problem_ids": [
+    "train-02605",
+    "train-00876",
+    "train-06667",
+    "train-01011",
+    "train-05797",
+    "train-05090",
+    "train-01665",
+    "train-02529",
+    "train-01085",
+    "train-01890"
+  ],
+  "rerun_problem_ids": [
+    "train-02605",
+    "train-00876"
+  ],
+  "conditions": {
+    "A": {
+      "run_id": "fu2_smoke10_dev_select_A_aNA_T0.50_NA_s0_k16_v2_56c9bec96a68583d",
+      "rerun_run_id": "fu2_smoke_rerun2_dev_select_A_aNA_T0.50_NA_s0_k16_v2_56c9bec96a68583d",
+      "rerun": {
+        "responses": 32,
+        "identical_token_sequences": 32,
+        "identical_answers": 32,
+        "token_agreement": 1.0,
+        "answer_agreement": 1.0
+      },
+      "vs_v14_rows_0_15_report_only": {
+        "responses": 160,
+        "identical_token_sequences": 160,
+        "identical_answers": 160,
+        "token_agreement": 1.0,
+        "answer_agreement": 1.0
+      },
+      "seconds_per_problem": 14.640599999995903,
+      "gpu_max_memory_bytes": 9480512000,
+      "hook_calls": 0,
+      "gpu_name": "NVIDIA GeForce RTX 5080",
+      "gpu_total_memory": 17066360832
+    },
+    "C": {
+      "run_id": "fu2_smoke10_dev_select_C_a0.1740_T0.50_B0_s0_k16_v2_bbae766c5128f03e",
+      "rerun_run_id": "fu2_smoke_rerun2_dev_select_C_a0.1740_T0.50_B0_s0_k16_v2_bbae766c5128f03e",
+      "rerun": {
+        "responses": 32,
+        "identical_token_sequences": 32,
+        "identical_answers": 32,
+        "token_agreement": 1.0,
+        "answer_agreement": 1.0
+      },
+      "vs_v14_rows_0_15_report_only": {
+        "responses": 160,
+        "identical_token_sequences": 160,
+        "identical_answers": 160,
+        "token_agreement": 1.0,
+        "answer_agreement": 1.0
+      },
+      "seconds_per_problem": 12.0625,
+      "gpu_max_memory_bytes": 9481658880,
+      "hook_calls": 16047,
+      "gpu_name": "NVIDIA GeForce RTX 5080",
+      "gpu_total_memory": 17066360832
+    }
+  },
+  "passed": true,
+  "precision": {
+    "weights": "float32",
+    "logits": "float32",
+    "noise_add": "float32"
+  },
+  "batch_rows": 16,
+  "completed_at_utc": "2026-11-29T21:12:43.417505+00:00"
+}
